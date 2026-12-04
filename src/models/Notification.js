@@ -27,8 +27,8 @@ const notificationSchema = new mongoose.Schema(
     relatedEntityType: { type: String, default: null }, // เช่น "Job", "Payment"
     relatedEntityId: { type: mongoose.Schema.Types.ObjectId, default: null },
 
-    isRead: { type: Boolean, default: false }, // FR-NOTIF-03
-    sentViaEmail: { type: Boolean, default: false }, // FR-NOTIF-02
+    isRead: { type: Boolean, default: false },
+    sentViaEmail: { type: Boolean, default: false },
     deliveryStatus: { type: String, enum: ["pending", "delivered"], default: "pending" },
     deliveryAttempts: { type: Number, default: 0, min: 0 },
     lastDeliveryError: { type: String, default: null },

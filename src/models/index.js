@@ -1,4 +1,4 @@
-// รวม export ของทุก model เพื่อ import ได้สั้นลง เช่น const { User, Job } = require("../models");
+
 module.exports = {
   User: require("./User"),
   Job: require("./Job"),

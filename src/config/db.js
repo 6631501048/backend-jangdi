@@ -1,9 +1,5 @@
 const mongoose = require("mongoose");
 
-/**
- * เชื่อมต่อ MongoDB
- * ตาม §2.3 (Operating Environment) ของ SRS — ใช้ MongoDB เป็นฐานข้อมูลหลัก
- */
 async function connectDB() {
   try {
     const conn = await mongoose.connect(process.env.MONGO_URI);

@@ -47,7 +47,6 @@ const createJob = asyncHandler(async (req, res) => {
     }
   }
 
-  // FR-JOB-03: รันตัวกรองเนื้อหาอัตโนมัติกับ title + description
   const filterResult = checkContent(`${title} ${description}`);
 
   const job = await Job.create({
@@ -66,7 +65,7 @@ const createJob = asyncHandler(async (req, res) => {
     notes,
     location: { type: "Point", coordinates: [Number(lng), Number(lat)] },
     contentFilterPassed: filterResult.passed,
-    status: filterResult.passed ? "pending_review" : "rejected", // FR-JOB-04/05
+    status: filterResult.passed ? "pending_review" : "rejected",
     rejectionReason: filterResult.passed ? null : filterResult.reason,
   });
 
@@ -79,7 +78,7 @@ const createJob = asyncHandler(async (req, res) => {
   });
 
   if (!filterResult.passed) {
-    // FR-JOB-04: แจ้งผู้ว่าจ้างทันทีว่าไม่ผ่าน ไม่ส่งต่อ Admin
+
     return res.status(400).json({
       message: "ประกาศงานไม่ผ่านการตรวจสอบเนื้อหาอัตโนมัติ",
       reason: filterResult.reason,
@@ -87,7 +86,6 @@ const createJob = asyncHandler(async (req, res) => {
     });
   }
 
-  // FR-JOB-05: ผ่านตัวกรองแล้ว เข้าคิวรอ Admin อนุมัติ
   res.status(201).json({
     message: "ส่งประกาศงานสำเร็จ กำลังรอผู้ดูแลระบบตรวจสอบ",
     job,
@@ -424,7 +422,6 @@ const getMyWorkerJobs = asyncHandler(async (req, res) => {
   })));
 });
 
-/* ---------- Completion proof + durable Hirer confirmation (PR 1) ---------- */
 const PROOF_DIR = path.resolve(process.env.JOB_PROOF_DIR || path.join(__dirname, "..", "..", "uploads", "job-proofs"));
 fs.mkdirSync(PROOF_DIR, { recursive: true });
 

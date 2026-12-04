@@ -24,7 +24,7 @@ const submitReview = asyncHandler(async (req, res) => {
     return res.status(403).json({ message: "คุณไม่เกี่ยวข้องกับงานนี้" });
   }
 
-  const direction = isHirer ? "hirer_to_worker" : "worker_to_hirer"; // FR-REV-01 / FR-REV-02
+  const direction = isHirer ? "hirer_to_worker" : "worker_to_hirer";
   const toUser = isHirer ? job.selectedWorker : job.hirer;
 
   let feedback;
@@ -45,7 +45,6 @@ const submitReview = asyncHandler(async (req, res) => {
     throw err;
   }
 
-  // FR-REV-03: คำนวณคะแนนความน่าเชื่อถือใหม่จากค่าเฉลี่ยรีวิวสะสมทั้งหมด
   const stats = await Feedback.aggregate([
     { $match: { toUser: feedback.toUser } },
     { $group: { _id: "$toUser", avgRating: { $avg: "$rating" }, count: { $sum: 1 } } },

@@ -168,7 +168,7 @@ const sendServiceRequest = asyncHandler(async (req, res) => {
     return res.status(400).json({ message: "ไม่สามารถส่งคำขอไปยังประกาศของตัวเองได้" });
   }
   if (post.status !== "active" || post.availabilityEnd < new Date()) {
-    return res.status(400).json({ message: "ประกาศบริการนี้ปิดรับคำขอแล้ว" }); // FR-SERV-02/03
+    return res.status(400).json({ message: "ประกาศบริการนี้ปิดรับคำขอแล้ว" });
   }
   if (post.category === "delivery") {
     const serviceType = post.serviceType || orderData?.serviceType || "shopping";
@@ -179,7 +179,7 @@ const sendServiceRequest = asyncHandler(async (req, res) => {
     if (missingDetails) return res.status(400).json({ message: "Please provide the required details and locations for this service type." });
   }
   if (post.currentOrderCount >= post.maxSimultaneousOrders) {
-    return res.status(400).json({ message: "ประกาศบริการนี้เต็มจำนวนออร์เดอร์แล้ว" }); // FR-SERV-06
+    return res.status(400).json({ message: "ประกาศบริการนี้เต็มจำนวนออร์เดอร์แล้ว" });
   }
 
   const existingPending = await ServiceRequest.findOne({ servicePost: post._id, hirer: req.user._id, status: "pending" }).select("_id");
@@ -295,7 +295,6 @@ const respondToServiceRequest = asyncHandler(async (req, res) => {
 
   res.json({ message: `${action === "accept" ? "ยอมรับ" : "ปฏิเสธ"}คำขอสำเร็จ`, request: updated });
 });
-
 
 /** POST /api/service-posts/:id/requests/accept — Accept the selected requests together. */
 const acceptServiceRequestBatch = asyncHandler(async (req, res) => {

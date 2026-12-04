@@ -13,10 +13,8 @@ const { retryPendingNotifications } = require("./src/services/notification.servi
 
 const PORT = process.env.PORT || 4000;
 
-
 const server = http.createServer(app);
 
-// FR-NOTIF-01 / §5.4: real-time notification channel (WebSocket)
 const io = new Server(server, {
   cors: { origin: process.env.CLIENT_URL || "http://localhost:5173" },
 });
