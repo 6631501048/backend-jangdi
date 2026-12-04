@@ -151,7 +151,6 @@ const confirmMockPayment = asyncHandler(async (req, res) => {
     payment: { jobId: job._id, paymentMode: "demo", status: payment.status, heldAt: payment.heldAt } });
 });
 
-/* ---------- อัปโหลดสลิปโอนเงิน (FR-PAY-04) ---------- */
 const SLIP_DIR = path.join(__dirname, "..", "..", "uploads", "payment-slips");
 fs.mkdirSync(SLIP_DIR, { recursive: true });
 const slipUpload = multer({

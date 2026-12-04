@@ -1,9 +1,5 @@
 const mongoose = require("mongoose");
 
-/**
- * JOB_WAITING
- * คิวผู้สมัครของแต่ละ Job ก่อนที่ Hirer จะเลือก Worker (FR-BROWSE-04–07, FR-MATCH-03–05)
- */
 const jobWaitingSchema = new mongoose.Schema(
   {
     job: { type: mongoose.Schema.Types.ObjectId, ref: "Job", required: true },

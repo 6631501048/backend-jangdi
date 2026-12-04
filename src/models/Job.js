@@ -8,12 +8,11 @@ const jobSchema = new mongoose.Schema(
   {
     hirer: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
 
-    // FR-JOB-01
     category: { type: String, required: true, trim: true },
     title: { type: String, required: true, trim: true },
     description: { type: String, required: true },
     locationText: { type: String, trim: true },
-    // FR-BROWSE-03: รายละเอียดเพิ่มเติมสำหรับงานประเภทจัดส่ง/รับ-ส่งของ (แสดงในหน้า Job Detail / Tracking)
+
     fromText: { type: String, trim: true, default: "" },
     toText: { type: String, trim: true, default: "" },
     deliveryFee: { type: Number, default: 0, min: 0 },
@@ -25,11 +24,9 @@ const jobSchema = new mongoose.Schema(
     price: { type: Number, required: true, min: 0 },
     scheduledAt: { type: Date, required: true },
 
-    // FR-JOB-02: ช่วงเวลาที่ใช้ในการทำงาน แยกจากเวลานัดหมาย — ไม่บังคับกรอก (null ได้ถ้าไม่ระบุ)
     durationStart: { type: Date, default: null },
     durationEnd: { type: Date, default: null },
 
-    // FR-JOB-03–06: ผลการกรองเนื้อหาอัตโนมัติ + การอนุมัติของ Admin
     contentFilterPassed: { type: Boolean, default: null },
     rejectionReason: { type: String, default: null },
     approvedAt: { type: Date, default: null },
@@ -60,7 +57,6 @@ const jobSchema = new mongoose.Schema(
 
     selectedWorker: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
 
-    // FR-TRACK-03: หลักฐานรูปภาพเมื่องานเสร็จ
     completionProofUrl: { type: String, default: null },
     // Shared proof bytes live in the existing database, not a developer's uploads folder.
     // Exclude the binary from job lists and ordinary detail responses.

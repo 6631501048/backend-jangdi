@@ -17,6 +17,6 @@ router.get("/verify-email", verifyEmail);  // FR-AUTH-04
 router.post("/resend-verification", protect, resendVerification);
 router.get("/me", protect, getMe);
 router.patch("/role", protect, switchRole); // FR-AUTH-06
-router.patch("/password", protect, changePassword); // FR-PROF-01
+router.patch("/password", protect, changePassword);
 
 module.exports = router;

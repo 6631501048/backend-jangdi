@@ -11,7 +11,7 @@ const paymentSchema = new mongoose.Schema(
     worker: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
 
     amount: { type: Number, required: true, min: 0 }, // มูลค่างานเต็ม
-    platformFeePercent: { type: Number, required: true, min: 5, max: 10 }, // FR-PAY-03
+    platformFeePercent: { type: Number, required: true, min: 5, max: 10 },
     platformFeeAmount: { type: Number, required: true },
     platformFeeFixedAmount: { type: Number, min: 0, default: 0 },
     netAmountToWorker: { type: Number, required: true },
@@ -19,14 +19,12 @@ const paymentSchema = new mongoose.Schema(
     // MVP simulation is never an actual transfer. Manual real-money flow comes after MVP.
     paymentMode: { type: String, enum: ["demo", "manual", "stripe_test", "slip_demo"], default: "slip_demo" },
 
-    // FR-PAY-02: Pending -> Held -> Released, ทางเลือก Refunded, และ disputed ระหว่างทาง
     status: {
       type: String,
       enum: ["pending", "awaiting_verification", "slip_rejected", "held", "payout_pending", "refund_pending", "released", "refunded", "disputed"],
       default: "pending",
     },
 
-    // FR-PAY-04: หลักฐานสลิปทั้งขาเข้า (Hirer -> Escrow) และขาออก (Escrow -> Worker / คืนเงิน)
     inboundSlipUrl: { type: String, default: null },
     outboundSlipUrl: { type: String, default: null },
 
@@ -67,11 +65,10 @@ const paymentSchema = new mongoose.Schema(
     refundPreviousJobStatus: { type: String, default: null },
     refundEvidenceCount: { type: Number, default: 0 },
     refundEvidence: { type: [{ data: Buffer, contentType: String }], default: [], select: false },
-    // FR-PAY-06
+
     disputeRaisedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
     disputeReason: { type: String, default: null },
 
-    // FR-PAY-07
     refundRequestedAt: { type: Date, default: null },
     refundDecision: { type: String, enum: ["approved", "rejected", null], default: null },
     refundDecidedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },

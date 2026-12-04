@@ -22,7 +22,6 @@ const serviceRequestSchema = new mongoose.Schema(
       itemBudget: { type: Number, default: null, min: 0 },
     },
 
-    // FR-SERV-05 / FR-SERV-07: pending -> accepted (แปลงเป็น Job) / declined
     status: {
       type: String,
       enum: ["pending", "accepted", "declined"],

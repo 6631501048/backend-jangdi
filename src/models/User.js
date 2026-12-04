@@ -47,7 +47,6 @@ const userSchema = new mongoose.Schema(
     emailVerificationExpires: { type: Date, default: null, select: false },
     isProfileComplete: { type: Boolean, default: false }, // FR-AUTH-05
 
-    // FR-PROF-01
     fullName: { type: String, trim: true },
     shortDescription: { type: String, trim: true, maxlength: 300 },
     avatarUrl: { type: String, default: null },
@@ -56,10 +55,8 @@ const userSchema = new mongoose.Schema(
     facebook: { type: String, trim: true },
     instagram: { type: String, trim: true },
 
-    // FR-PROF-01: บัญชีธนาคารสำหรับรับเงินตอน Admin ปล่อยเงินจาก Escrow (FR-PAY-05)
     bankAccount: bankAccountSchema,
 
-    // FR-PROF-02
     contactAddress: addressSchema,
 
     // FR-AUTH-06: บทบาทปัจจุบันที่ใช้งานอยู่ (สลับได้ ไม่ใช่ field ผูกถาวร)
@@ -69,11 +66,9 @@ const userSchema = new mongoose.Schema(
     // ออกจากผู้ใช้จริงในรายงาน/แดชบอร์ดได้ในอนาคตถ้าต้องการ)
     isTester: { type: Boolean, default: false },
 
-    // FR-PROF-03 / FR-REV-03: คะแนนความน่าเชื่อถือ คำนวณจาก Feedback
     credibilityScore: { type: Number, default: 0, min: 0, max: 5 },
     reviewCount: { type: Number, default: 0 },
 
-    // NFR-SEC ตอนแบน/เตือนบัญชี — เกี่ยวกับ FR-ADMIN-03
     accountStatus: {
       type: String,
       enum: ["active", "warned", "suspended"],

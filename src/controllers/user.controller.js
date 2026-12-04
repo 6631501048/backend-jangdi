@@ -143,10 +143,9 @@ const updateProfile = asyncHandler(async (req, res) => {
   if (facebook !== undefined) user.facebook = facebook;
   if (instagram !== undefined) user.instagram = instagram;
   if (avatarUrl !== undefined) user.avatarUrl = avatarUrl;
-  if (bankAccount !== undefined) user.bankAccount = bankAccount; // FR-PROF-01
-  if (contactAddress !== undefined) user.contactAddress = contactAddress; // FR-PROF-02
+  if (bankAccount !== undefined) user.bankAccount = bankAccount;
+  if (contactAddress !== undefined) user.contactAddress = contactAddress;
 
-  // FR-MATCH-01: บันทึกตำแหน่งปัจจุบันเพื่อใช้คำนวณระยะทางตอนแจ้งเตือนงานใกล้เคียง
   if (lat != null && lng != null) {
     user.lastKnownLocation = { type: "Point", coordinates: [Number(lng), Number(lat)] };
   }
@@ -182,7 +181,6 @@ const getReviews = asyncHandler(async (req, res) => {
   });
 });
 
-/* ---------- อัปโหลดรูปโปรไฟล์ (FR-PROF-01) ---------- */
 const AVATAR_DIR = path.join(__dirname, "..", "..", "uploads", "avatars");
 fs.mkdirSync(AVATAR_DIR, { recursive: true });
 

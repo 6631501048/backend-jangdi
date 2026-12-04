@@ -26,7 +26,6 @@ const servicePostSchema = new mongoose.Schema(
       coordinates: { type: [Number], required: true },
     },
 
-    // FR-SERV-02 / FR-SERV-03 / FR-SERV-06
     status: {
       type: String,
       enum: ["pending_review", "active", "rejected", "closed", "expired"],
